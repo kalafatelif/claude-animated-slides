@@ -1,6 +1,8 @@
 # Slides · by elifka
 
-A Claude skill for slide decks that look designed: very little text, purposeful motion, and your own colors. It writes in whatever language you ask in.
+Give Claude your notes, get slides people actually want to look at. Your colors, your language, very few words.
+
+*A Claude skill.*
 
 ![Animated example](docs/images/demo.gif)
 
