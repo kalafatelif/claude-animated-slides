@@ -1,6 +1,6 @@
 # Slides · by elifka
 
-A Claude skill for slide decks that look designed: very little text, purposeful motion, and your own colors. Give Claude your notes, in your own language, and get slides people actually want to look at.
+Give Claude your notes and get slides people want to look at, and ideas they walk out believing. Very little text, purposeful motion, your own colors, your own language.
 
 ![Animated example](docs/images/demo.gif)
 
