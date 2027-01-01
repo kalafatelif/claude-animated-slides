@@ -1,4 +1,4 @@
-# Slides · by elifka
+# Animated Slides for Claude
 
 Give Claude your notes and get slides people want to look at, and ideas they walk out believing. Very little text, purposeful motion, your own colors, your own language.
 
@@ -18,7 +18,7 @@ Give Claude your notes and get slides people want to look at, and ideas they wal
 
 **Claude app (web or desktop)**
 
-1. Download [`slides-by-elifka.zip`](slides-by-elifka.zip).
+1. Download [`animated-slides.zip`](animated-slides.zip).
 2. In Claude, open the **Plugins** page, choose **Add → Upload plugin** and pick the zip.
 3. In a new chat, write "turn these notes into slides".
 
@@ -26,7 +26,7 @@ If the menu looks different, see [Claude's help page](https://support.claude.com
 
 **Claude Code**
 
-Copy the `slides-by-elifka` folder into `~/.claude/skills/`.
+Copy the `animated-slides` folder into `~/.claude/skills/`.
 
 ## Your language
 
@@ -52,7 +52,7 @@ Ready palettes, top to bottom: `burgundy`, `forest`, `ocean`, `terracotta`, `plu
 <summary>Change the palette from the command line</summary>
 
 ```bash
-cd slides-by-elifka
+cd animated-slides
 python3 scripts/palette.py --list
 python3 scripts/palette.py deck.html --theme ocean
 python3 scripts/palette.py deck.html --main "#0B7A75" --highlight "#FFD166"
@@ -73,8 +73,25 @@ python3 scripts/palette.py --main "#0B7A75" --save mybrand
 
 ## See it live
 
-Download [`deck-template.html`](slides-by-elifka/assets/deck-template.html) and open it in a browser. The numbers on the slides are sample data.
+Download [`deck-template.html`](animated-slides/assets/deck-template.html) and open it in a browser. The numbers on the slides are sample data.
+
+## Questions
+
+**How do I make animated slides with Claude?**
+Install this skill, paste your notes in a new chat and write "turn these notes into slides". Claude asks for your colors, then gives you one animated HTML file.
+
+**Can Claude make a presentation in my brand colors?**
+Yes. Give it a hex code or your logo. One color is enough; the rest of the palette comes from it.
+
+**Do I get a PowerPoint file?**
+No. You get an HTML file that opens in any modern browser and can be saved as a PDF. If you need an editable .pptx, use a PowerPoint skill instead.
+
+**Can I make slides in a language other than English?**
+Yes. The deck follows the language you write in.
+
+**Does it work in Claude Code?**
+Yes. Copy the folder into `~/.claude/skills/`.
 
 ## License
 
-[MIT](LICENSE): use it, change it, share it. If you share the skill or a modified version, keep the "elifka" notice in the license file. The decks you make need no credit.
+[MIT](LICENSE): use it, change it, share it. If you share the skill or a modified version, keep the license file with it. The decks you make need no credit.
