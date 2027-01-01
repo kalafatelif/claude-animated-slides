@@ -1,8 +1,0 @@
-{
-  "burgundy":   {"name": "Burgundy & Pink", "main": "#8C1D40", "highlight": "#FFB9CB", "background": "#FFFFFF", "panel": "#F7C6D2", "dark": "#2A0E19", "soft": "#F8DCE3", "mid": "#D0708A"},
-  "forest":     {"name": "Forest & Lime", "main": "#1F4D3A", "highlight": "#D3F26A", "background": "#FFFFFF", "panel": "#C9E5B4", "dark": "#0F231B", "soft": "#DCEFD6", "mid": "#5FA37F"},
-  "ocean":      {"name": "Ocean & Peach", "main": "#0F5C6E", "highlight": "#FFC08F", "background": "#FFFFFF", "panel": "#BFE3E6", "dark": "#08262E", "soft": "#D9EFF0", "mid": "#3E95A5"},
-  "terracotta": {"name": "Terracotta & Rose", "main": "#A8432B", "highlight": "#FFD3C4", "background": "#FFFFFF", "panel": "#FBCBB6", "dark": "#2E150E", "soft": "#FBE0D5", "mid": "#D98468"},
-  "plum":       {"name": "Plum & Pink", "main": "#4F2A5C", "highlight": "#FFB5E1", "background": "#FFFFFF", "panel": "#E3CBEC", "dark": "#22102A", "soft": "#F0E1F4", "mid": "#9A6BAD"},
-  "midnight":   {"name": "Midnight & Amber", "main": "#23262F", "highlight": "#FFB454", "background": "#FFFFFF", "panel": "#FFD596", "dark": "#14161C", "soft": "#E6E8EE", "mid": "#7C849C", "accent": "#A63E08"}
-}
