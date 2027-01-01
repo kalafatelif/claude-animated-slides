@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="slides-by-elifka">
+<!-- Slide engine: slides · by elifka · MIT -->
+<title>Slide Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   SLIDE ENGINE — don't edit this part. Slides live below in <main id="stage">.
+   The stage is a fixed 1920×1080 and scales to any screen.
+   ===================================================================== */
+/* PALETTE:START — all colors live here. Don't edit by hand: scripts/palette.py writes this. */
+/* PALETTE:NOT-CHOSEN — burgundy is only an example. Ask for the colors, then run palette.py. */
+:root{
+  --brand:#8C1D40; /* main ground */
+  --on-brand:#FFFFFF; /* text on main */
+  --glow:#FFB9CB; /* highlight on main */
+  --on-glow:#2A0E19; /* text on highlight */
+  --mark:color-mix(in srgb,#FFB9CB 42%,transparent); /* marker line on main */
+  --accent:#8C1D40; /* emphasis on light grounds */
+  --on-accent:#FFFFFF; /* text on accent */
+  --ink:#2A0E19; /* dark text and boxes */
+  --paper:#FFFFFF; /* light ground */
+  --sand:#F7C6D2; /* tinted ground */
+  --surface:#FFFFFF; /* card */
+  --wash:#F4F3F3; /* light fill inside cards */
+  --tint:#F8DCE3; /* muted fill, marker line */
+  --mid:#D0708A; /* midtone */
+}
+/* PALETTE:END */
+:root{
+  --display:'Space Grotesk',system-ui,sans-serif;
+  --sans:'IBM Plex Sans',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --spring:cubic-bezier(.2,1.4,.4,1);
+  --swap:cubic-bezier(.76,0,.24,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--ink);overflow:hidden;font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;
+  transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center;background:var(--paper)}
+
+/* ---------- slides & transition ---------- */
+.slide{position:absolute;inset:0;padding:150px 150px 130px;display:flex;flex-direction:column;justify-content:center;
+  color:var(--fg);overflow:hidden;transform:translateY(100%);visibility:hidden;
+  transition:transform .95s var(--swap),visibility 0s linear .95s}
+.slide.past{transform:translateY(-100%)}
+.slide.active{transform:none;visibility:visible;transition:transform .95s var(--swap)}
+
+/* ---------- themes ---------- */
+/* Every theme fills the same role variables; patterns use only these roles.
+   --fg text · --muted secondary text · --hot emphasis · --hot-fg text on emphasis
+   --solid strong box · --solid-fg text on it · --solid-hot emphasis inside it
+   --soft muted fill (charts) · --soft-fg text on it */
+.t-brand{--fg:var(--on-brand);--muted:color-mix(in srgb,var(--on-brand) 82%,transparent);--hot:var(--glow);--hot-fg:var(--on-glow);
+  --hl:var(--mark);--hl-fg:var(--on-brand);--line:color-mix(in srgb,var(--on-brand) 26%,transparent);
+  --card:color-mix(in srgb,var(--on-brand) 10%,transparent);--card-line:color-mix(in srgb,var(--on-brand) 22%,transparent);
+  --solid:var(--surface);--solid-fg:var(--ink);--solid-hot:var(--accent);--solid-hot-fg:var(--on-accent);
+  --soft:color-mix(in srgb,var(--on-brand) 26%,transparent);--soft-fg:var(--on-brand);
+  background:var(--brand)}
+.t-light,.t-sand{--fg:var(--ink);--muted:color-mix(in srgb,var(--ink) 74%,transparent);--hot:var(--accent);--hot-fg:var(--on-accent);
+  --hl:var(--tint);--hl-fg:var(--ink);--line:color-mix(in srgb,var(--ink) 15%,transparent);
+  --card:var(--surface);--card-line:color-mix(in srgb,var(--ink) 9%,transparent);
+  --solid:var(--ink);--solid-fg:#fff;--solid-hot:var(--tint);--solid-hot-fg:var(--ink);--soft:var(--tint);--soft-fg:var(--ink)}
+.t-light{background:var(--paper)}
+.t-sand{--hl:var(--surface);--soft:var(--surface);--card:color-mix(in srgb,var(--surface) 72%,transparent);background:var(--sand)}
+
+/* ---------- typography ---------- */
+.kicker{position:absolute;top:64px;left:150px;display:flex;align-items:center;gap:16px;z-index:5;
+  font:600 17px var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.kicker .n{color:var(--hot)}
+.kicker .rule{width:48px;height:2px;background:currentColor;opacity:.45}
+.title{font:700 74px/1.06 var(--display);letter-spacing:-.025em;max-width:1500px;text-wrap:balance}
+.title-xl{font:700 150px/.98 var(--display);letter-spacing:-.04em;text-wrap:balance}
+.title-l{font:700 104px/1.02 var(--display);letter-spacing:-.035em;text-wrap:balance}
+.sub{font:400 30px/1.45 var(--sans);color:var(--muted);max-width:30em}
+.label{font:700 17px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.big{font:700 34px/1.2 var(--display);letter-spacing:-.01em}
+.y{color:var(--hot)}
+.muted{color:var(--muted)}
+.hl{background:linear-gradient(var(--hl),var(--hl)) no-repeat 0 88%/0% 34%;padding:0 .06em;margin:0 -.06em}
+.slide.active .hl{animation:hlGrow .9s var(--ease) forwards;animation-delay:calc(.9s + var(--d,0s))}
+@keyframes hlGrow{to{background-size:100% 34%}}
+.tag{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;font:700 15px var(--display);letter-spacing:.14em;text-transform:uppercase;
+  padding:9px 16px;border-radius:99px;border:2px solid var(--line);color:var(--muted)}
+.tag.solid{background:var(--hot);border-color:var(--hot);color:var(--hot-fg)}
+
+/* ---------- layout ---------- */
+.stack{display:flex;flex-direction:column}
+.row{display:flex;align-items:center}
+.gap-s{gap:20px}.gap-m{gap:40px}.gap-l{gap:72px}
+.mt-s{margin-top:24px}.mt-m{margin-top:44px}.mt-l{margin-top:72px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:90px;align-items:center}
+.split-6040{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:90px;align-items:center}
+.split-4060{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:90px;align-items:center}
+.center{align-items:center;text-align:center}
+.art{position:absolute;pointer-events:none;z-index:0}
+.slide>:where(:not(.art,.photo-bg,.kicker,.step-hint)){position:relative;z-index:1}
+
+/* ---------- motion: title mask, fades, stagger ---------- */
+.mask{display:block;overflow:hidden;padding:.05em 0 .12em;margin:-.05em 0 -.12em}
+.mask>.rise{display:block;transform:translateY(118%)}
+.slide.active .mask>.rise{animation:rise 1s cubic-bezier(.2,.9,.2,1) forwards;animation-delay:calc(.35s + var(--d,0s))}
+.fx{opacity:0;transform:translateY(22px)}
+.slide.active .fx{animation:fadeUp .85s var(--ease) forwards;animation-delay:calc(.4s + var(--d,0s))}
+.fx-l{opacity:0;transform:translateX(-40px)}
+.slide.active .fx-l{animation:fadeUp .85s var(--ease) forwards;animation-delay:calc(.4s + var(--d,0s))}
+.fx-s{opacity:0;transform:scale(.85)}
+.slide.active .fx-s{animation:fadeUp .9s var(--spring) forwards;animation-delay:calc(.4s + var(--d,0s))}
+.stagger>*{opacity:0;transform:translateY(26px)}
+.slide.active .stagger>*{animation:fadeUp .8s var(--ease) forwards;animation-delay:calc(var(--base,.6s) + var(--i,0)*var(--gap,.13s))}
+.pop{opacity:0;transform:scale(.6)}
+.slide.active .pop{animation:fadeUp .7s var(--spring) forwards;animation-delay:calc(.5s + var(--d,0s))}
+.svg-pop{transform-box:fill-box;transform-origin:center;transform:scale(0)}
+.slide.active .svg-pop{animation:scaleIn .9s var(--spring) forwards;animation-delay:calc(.3s + var(--d,0s))}
+.draw{stroke-dasharray:1;stroke-dashoffset:1}
+.slide.active .draw{animation:draw 1.6s var(--ease) forwards;animation-delay:calc(.5s + var(--d,0s))}
+.spin{transform-origin:var(--o,50% 50%);animation:spin var(--dur,40s) linear infinite}
+.spin.rev{animation-direction:reverse}
+.bob{animation:bob 4s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.7s)}
+.flow{stroke-dasharray:6 10;animation:flow 1.2s linear infinite}
+.ping{position:relative}
+.ping::after{content:'';position:absolute;inset:-4px;border-radius:inherit;border:3px solid var(--hot);animation:ping 1.8s ease-out infinite}
+@keyframes rise{to{transform:none}}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+@keyframes scaleIn{to{transform:scale(1)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes flow{to{stroke-dashoffset:-32}}
+@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(1.45);opacity:0}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes fadeIn{to{opacity:1}}
+.grow-up{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0)}
+.slide.active .grow-up{animation:growY .8s var(--spring) forwards;animation-delay:calc(.8s + var(--i,0)*.12s)}
+.fade{opacity:0}
+.slide.active .fade{animation:fadeIn .5s var(--ease) forwards;animation-delay:calc(.4s + var(--d,0s))}
+
+/* ---------- step reveals (data-steps) ---------- */
+.step{opacity:.0;transform:translateY(30px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.step.shown{opacity:1;transform:none}
+.step-hint{position:absolute;right:150px;bottom:110px;font:600 20px var(--display);letter-spacing:.06em;color:var(--hot);
+  animation:hintBob 1.6s ease-in-out infinite;transition:opacity .4s}
+.step-hint.done{opacity:0}
+@keyframes hintBob{50%{transform:translateX(8px)}}
+
+/* ---------- stage frame: progress bar, page count, footer ---------- */
+.chrome{position:absolute;inset:0;pointer-events:none;z-index:50;--c:color-mix(in srgb,var(--on-brand) 72%,transparent);--c-hot:var(--glow);--track:color-mix(in srgb,var(--on-brand) 16%,transparent)}
+#stage:is([data-theme="t-light"],[data-theme="t-sand"]) .chrome{--c:color-mix(in srgb,var(--ink) 66%,transparent);--c-hot:var(--accent);--track:color-mix(in srgb,var(--ink) 11%,transparent)}
+.chrome .foot{position:absolute;left:150px;bottom:44px;font:600 15px var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--c);transition:color .6s}
+.chrome .count{position:absolute;right:150px;bottom:40px;font:600 20px var(--display);letter-spacing:.08em;color:var(--c);transition:color .6s;font-variant-numeric:tabular-nums}
+.chrome .count b{color:var(--c-hot);font-weight:700}
+.chrome .progress{position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--track);transition:background .6s}
+/* click the bar to jump: the hit area is taller than the bar, which thickens on hover */
+.chrome .progress{pointer-events:auto;cursor:pointer;transition:background .6s,height .2s}
+.chrome .progress::before{content:'';position:absolute;left:0;right:0;bottom:0;height:34px}
+.chrome .progress:hover{height:14px}
+.chrome .progress i{display:block;height:100%;width:var(--p,0%);background:var(--c-hot);transition:width .45s var(--ease),background .6s}
+
+/* progress display
+   data-progress="bar"   → filling bar at the bottom
+   data-progress="count" → "03 / 12" count at the bottom right
+   data-progress="both"  → both together (default) */
+#stage:not([data-progress="count"],[data-progress="both"]) .chrome .count{display:none}
+#stage[data-progress="count"] .chrome .progress{display:none}
+
+/* ---------- morph between slides (data-morph) ---------- */
+#stage.morphing .slide{transform:none !important;transition:none !important}
+#stage.morphing .slide.leaving,#stage.morphing .slide.entering{visibility:visible}
+#stage.snap .slide{transition:none !important}
+.morph-layer{position:absolute;inset:0;z-index:45;pointer-events:none}
+.morph-layer>*{position:absolute;margin:0;box-sizing:border-box}
+.morph-bg{inset:0;background:var(--brand)}
+
+/* ---------- author check (D key) ---------- */
+.debug-badge{display:none}
+#stage.debug .debug-badge{display:block;position:absolute;top:20px;right:20px;z-index:99;font:700 18px var(--display);
+  padding:8px 14px;border-radius:10px;background:#0a0;color:#fff}
+#stage.debug .debug-badge.bad{background:#d00}
+#stage.debug .overflow-flag{outline:4px dashed #f0f !important}
+
+/* ---------- static mode (PDF / screenshots): everything in its final state ---------- */
+#stage.static *,#stage.static *::before,#stage.static *::after{animation-delay:0s !important;animation-duration:.001s !important;animation-iteration-count:1 !important;transition:none !important}
+#stage.static .step{opacity:1;transform:none}
+#stage.static .step-hint{display:none}
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{overflow:visible;height:auto;background:none}
+  #stage{position:static;transform:none;width:1920px;height:auto;overflow:visible;background:none}
+  .slide{position:relative;width:1920px;height:1080px;transform:none !important;visibility:visible !important;page-break-after:always;break-after:page}
+  .slide *,.slide *::before,.slide *::after{animation-delay:0s !important;animation-duration:.001s !important;animation-iteration-count:1 !important;transition:none !important}
+  .step{opacity:1;transform:none}.step-hint{display:none}
+  .chrome{display:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* =====================================================================
+   PATTERN LIBRARY — CSS for every pattern. Leaving the CSS of
+   unused patterns in place does no harm.
+   ===================================================================== */
+
+/* COVER */
+.cover-art{right:-110px;top:50%;width:940px;height:940px;transform:translateY(-50%)}
+.cover-art svg{width:100%;height:100%;overflow:visible}
+.cover .meta{margin-top:60px;display:flex;gap:28px;align-items:center;font:600 20px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cover .meta i{width:8px;height:8px;border-radius:50%;background:var(--hot)}
+
+/* TOPIC COVER (noise → signal) */
+.cover-sig{right:40px;top:50%;width:860px;height:670px;transform:translateY(-50%)}
+.cover-sig svg{width:100%;height:100%;overflow:visible}
+.cover-sig .cl{font:700 24px var(--display);letter-spacing:.16em;text-transform:uppercase;fill:var(--ink)}
+
+/* AGENDA */
+.agenda{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 80px;margin-top:80px;max-width:1500px}
+.agenda .it{display:flex;align-items:baseline;gap:30px;padding-top:28px;border-top:3px solid var(--line)}
+.agenda .num{font:700 76px/1 var(--display);letter-spacing:-.04em;color:var(--hot);min-width:120px}
+.agenda .txt{font:600 40px/1.15 var(--display);letter-spacing:-.015em}
+
+/* SECTION DIVIDER */
+.section-num{font:700 460px/.8 var(--display);letter-spacing:-.06em;color:var(--hot);opacity:.95}
+.section-wrap{display:flex;align-items:flex-end;gap:70px}
+.section-wrap .title-l{padding-bottom:30px;max-width:900px}
+
+/* COMPARISON (weak ✕ / strong ✓) */
+.vs{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:44px;margin-top:70px}
+.vs-card{border-radius:30px;padding:46px 50px;background:var(--card);border:2px solid var(--card-line);position:relative}
+.vs-card .mark{position:absolute;top:-30px;right:40px;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 34px var(--display)}
+.vs-bad{opacity:.75}
+.vs-bad .mark{background:color-mix(in srgb,var(--ink) 14%,var(--surface));color:color-mix(in srgb,var(--ink) 62%,var(--surface))}
+.vs-good{background:var(--solid);color:var(--solid-fg);border-color:var(--solid);box-shadow:14px 14px 0 var(--hot)}
+.vs-good .mark{background:var(--hot);color:var(--hot-fg)}
+.vs-card .label{margin-bottom:22px}
+.vs-good .label{color:inherit;opacity:.7}
+.vs-card .say{font:700 46px/1.15 var(--display);letter-spacing:-.02em}
+.strike{position:relative;display:inline-block}
+.strike::after{content:'';position:absolute;left:-4px;right:-4px;top:55%;height:5px;background:#E2425A;border-radius:3px;transform:scaleX(0);transform-origin:left}
+.slide.active .strike::after{animation:growX .6s var(--ease) forwards;animation-delay:calc(.9s + var(--d,0s))}
+
+/* BIG NUMBER */
+.bignum{font:700 400px/.82 var(--display);letter-spacing:-.06em;color:var(--hot);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bignum small{font-size:.32em;letter-spacing:-.02em;margin-left:.08em}
+.bignum-cap{margin-top:30px}
+
+/* HORIZONTAL BARS */
+.bars{display:flex;flex-direction:column;gap:30px;margin-top:70px;max-width:1550px}
+.bar-row{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:center;gap:36px}
+.bar-row .bl{font:600 30px var(--display);letter-spacing:-.01em;text-align:right}
+.bar-track{height:84px;border-radius:16px;position:relative}
+.bar-fill{height:100%;width:calc(var(--v)*1%);border-radius:16px;background:var(--soft);transform:scaleX(0);transform-origin:left;
+  display:flex;align-items:center;justify-content:flex-end;padding-right:26px;font:700 34px var(--display);color:var(--soft-fg);min-width:140px}
+.bar-row.hot .bar-fill{background:var(--hot);color:var(--hot-fg)}
+.slide.active .bar-fill{animation:growX 1.1s var(--ease) forwards;animation-delay:calc(.6s + var(--i,0)*.15s)}
+.bar-fill span{opacity:0}
+.slide.active .bar-fill span{animation:fadeUp .4s forwards;animation-delay:calc(1.3s + var(--i,0)*.15s)}
+
+/* COLUMNS */
+.cols{display:flex;align-items:flex-end;gap:44px;height:520px;margin-top:60px;padding-bottom:0;border-bottom:3px solid var(--line)}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.col .cv{font:700 34px var(--display);margin-bottom:14px;opacity:0}
+.slide.active .col .cv{animation:fadeUp .4s forwards;animation-delay:calc(1.2s + var(--i,0)*.12s)}
+.col .cb{width:100%;height:calc(var(--v)*1%);border-radius:14px 14px 0 0;background:var(--soft);transform:scaleY(0);transform-origin:bottom}
+.col.hot .cb{background:var(--hot)}
+.slide.active .col .cb{animation:growY 1s var(--ease) forwards;animation-delay:calc(.6s + var(--i,0)*.12s)}
+.col-labels{display:flex;gap:44px;margin-top:18px}
+.col-labels span{flex:1;text-align:center;font:600 24px var(--display);color:var(--muted)}
+
+/* RING (share) */
+.donut{width:520px;height:520px;position:relative}
+.donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut .trk{fill:none;stroke:var(--line);stroke-width:46}
+.donut .val{fill:none;stroke:var(--hot);stroke-width:46;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
+.slide.active .donut .val{animation:ringTo 1.8s var(--ease) .6s forwards}
+@keyframes ringTo{to{stroke-dashoffset:calc(100 - var(--v))}}
+.donut .ctr{position:absolute;inset:0;display:grid;place-items:center;font:700 150px var(--display);letter-spacing:-.05em}
+
+/* FUNNEL */
+.funnel{display:flex;flex-direction:column;gap:14px;margin-top:56px;width:1200px}
+.fn{display:grid;grid-template-columns:860px minmax(0,1fr);align-items:center;gap:40px}
+.fn .shape{height:96px;width:calc(var(--w)*1%);margin:0 auto;border-radius:14px;background:var(--soft);color:var(--soft-fg);
+  display:flex;align-items:center;justify-content:space-between;padding:0 32px;font:600 28px var(--display);transform:scaleX(0)}
+.fn .shape b{font-weight:700}
+.fn.hot .shape{background:var(--hot);color:var(--hot-fg)}
+.slide.active .fn .shape{animation:growX .9s var(--ease) forwards;animation-delay:calc(.6s + var(--i,0)*.14s)}
+.fn .drop{font:600 26px var(--display);color:var(--muted);opacity:0}
+.fn .drop.hot{color:var(--fg)}
+.slide.active .fn .drop{animation:fadeUp .5s forwards;animation-delay:calc(1.3s + var(--i,0)*.14s)}
+
+/* CYCLE / ECOSYSTEM (SVG) */
+.cycle,.orbit{width:780px;height:780px;overflow:visible}
+.cycle text,.orbit text{font-family:var(--display);text-anchor:middle;dominant-baseline:central}
+/* nodes: filled with --solid; the current one turns --hot */
+.node circle{fill:var(--solid);stroke:var(--solid);stroke-width:2.5}
+.node text{fill:var(--solid-fg);font-size:24px;font-weight:600}
+.cycle .node circle{animation:nodeLit 6s infinite;animation-delay:calc(1.5s + var(--i)*1.2s)}
+.cycle .node text{animation:nodeTxt 6s infinite;animation-delay:calc(1.5s + var(--i)*1.2s)}
+@keyframes nodeLit{0%,16%{fill:var(--hot);stroke:var(--hot)}20%,100%{fill:var(--solid);stroke:var(--solid)}}
+@keyframes nodeTxt{0%,16%{fill:var(--hot-fg)}20%,100%{fill:var(--solid-fg)}}
+.ring{fill:none;stroke:var(--line);stroke-width:2}
+.ring-hot{fill:none;stroke:var(--hot);stroke-width:3}
+.core-c{fill:var(--hot)}
+.core-t{fill:var(--hot-fg);font-size:30px;font-weight:700;letter-spacing:.06em}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulseRing 2.4s ease-out infinite}
+@keyframes pulseRing{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.6);opacity:0}}
+
+/* BEFORE → NOW */
+.ba{display:flex;flex-direction:column;gap:56px;margin-top:70px}
+.ba-row{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:center;gap:40px}
+.ba-row .label{color:var(--fg)}
+.chips{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.chip{font:600 30px var(--display);padding:20px 30px;border-radius:99px;border:2.5px solid var(--line);white-space:nowrap}
+.chips.old .chip{color:var(--muted)}
+.chips.old .arw{font:600 30px var(--display);color:var(--muted);opacity:.7}
+.chips.now{padding:22px;border-radius:99px;border:3px dashed var(--fg)}
+.chips.now .chip{background:var(--hot);color:var(--hot-fg);border-color:var(--hot)}
+
+/* TIMELINE */
+.tl{position:relative;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:40px;margin-top:100px}
+.tl::before{content:'';position:absolute;top:27px;left:0;right:0;height:4px;background:var(--line)}
+.tl::after{content:'';position:absolute;top:27px;left:0;width:100%;height:4px;background:var(--hot);transform:scaleX(0);transform-origin:left}
+.slide.active .tl::after{animation:growX 2.6s cubic-bezier(.5,0,.3,1) .9s forwards}
+.tl-i{position:relative;z-index:1}
+.tl-i .dot{position:relative;z-index:1;width:58px;height:58px;border-radius:50%;background:var(--solid);color:var(--solid-fg);display:grid;place-items:center;font:700 22px var(--display)}
+.tl-i.now .dot{background:var(--hot);color:var(--hot-fg)}
+.tl-i.now .dot::after{content:'';position:absolute;inset:0;border-radius:50%;border:4px solid var(--hot);animation:ping 1.8s ease-out infinite}
+.tl-i .when{display:block;margin-top:30px;font:700 18px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.tl-i h3{margin-top:12px;font:700 40px/1.12 var(--display);letter-spacing:-.02em}
+.tl-i.now h3{color:var(--hot)}
+
+/* PHONE MOCKUP */
+.phone{width:400px;height:820px;border-radius:62px;background:var(--ink);padding:14px;position:relative;
+  box-shadow:0 50px 100px -30px color-mix(in srgb,var(--ink) 55%,transparent),inset 0 0 0 2px rgba(255,255,255,.08)}
+.phone::before{content:'';position:absolute;top:28px;left:50%;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:var(--ink);z-index:3}
+.phone .screen{width:100%;height:100%;border-radius:48px;background:#fff;overflow:hidden;position:relative;color:var(--ink);
+  display:flex;flex-direction:column;padding:78px 24px 26px;font-family:var(--display)}
+.phone .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mock-wrap{position:relative;display:flex;justify-content:center}
+.callout{position:absolute;display:flex;align-items:center;gap:16px;white-space:nowrap;z-index:4}
+.callout .line{height:3px;width:110px;background:var(--hot);transform:scaleX(0);transform-origin:var(--from,left)}
+.slide.active .callout .line{animation:growX .5s var(--ease) forwards;animation-delay:calc(1.4s + var(--d,0s))}
+.callout .bubble{font:700 26px var(--display);padding:14px 22px;border-radius:16px;background:var(--solid);color:var(--solid-fg);opacity:0;transform:scale(.7)}
+.slide.active .callout .bubble{animation:fadeUp .6s var(--spring) forwards;animation-delay:calc(1.8s + var(--d,0s))}
+.callout .dotc{width:18px;height:18px;border-radius:50%;background:var(--hot);flex:none;box-shadow:0 0 0 6px color-mix(in srgb,var(--hot) 26%,transparent)}
+/* simple interface parts (inside the phone) */
+.ui-sm{font-size:17px;color:color-mix(in srgb,var(--ink) 66%,transparent)}
+.ui-h{font-size:30px;font-weight:700;letter-spacing:-.02em}
+.ui-card{margin-top:22px;padding:20px;border-radius:22px;background:var(--wash);display:flex;flex-direction:column;gap:12px}
+.ui-row{display:flex;justify-content:space-between;font-size:18px;font-weight:700}
+.ui-bar{height:10px;border-radius:9px;background:#fff;overflow:hidden}
+.ui-bar i{display:block;height:100%;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.slide.active .ui-bar i{animation:growX 2s var(--ease) 1s forwards}
+.ui-grid{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-radius:16px;overflow:hidden}
+.ui-grid span{aspect-ratio:1;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.ui-btn{margin-top:auto;height:64px;border-radius:20px;background:var(--accent);display:grid;place-items:center;font-size:21px;font-weight:700;color:var(--on-accent)}
+
+/* BROWSER / DASHBOARD MOCKUP */
+.browser{width:1320px;border-radius:24px;background:#fff;overflow:hidden;color:var(--ink);
+  box-shadow:0 50px 110px -30px rgba(0,0,0,.55)}
+.browser .bar{height:58px;background:var(--sand);display:flex;align-items:center;gap:12px;padding:0 24px}
+.browser .bar i{width:15px;height:15px;border-radius:50%;background:var(--mid)}
+.browser .bar i:nth-child(1){background:#FF6159}.browser .bar i:nth-child(2){background:#FFBD2E}.browser .bar i:nth-child(3){background:#28C941}
+.browser .url{margin-left:24px;flex:1;max-width:520px;height:34px;border-radius:10px;background:#fff;display:flex;align-items:center;padding:0 18px;font:500 16px var(--sans);color:color-mix(in srgb,var(--ink) 66%,transparent)}
+.browser .body{padding:40px;position:relative}
+.browser .body img{display:block;width:100%;height:auto}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.kpi{padding:28px 30px;border-radius:20px;background:var(--wash);position:relative}
+.kpi .k{font:600 19px var(--display);color:color-mix(in srgb,var(--ink) 66%,transparent)}
+.kpi .v{margin-top:10px;font:700 58px/1 var(--display);letter-spacing:-.03em}
+.kpi .d{margin-top:10px;font:600 18px var(--display);color:#1E9E5A}
+.kpi.focus{background:var(--accent);color:var(--on-accent)}
+.kpi.focus .k,.kpi.focus .d{color:inherit;opacity:.88}
+.kpi.focus::after{content:'';position:absolute;inset:-12px;border-radius:30px;border:5px solid var(--accent);animation:ping 1.8s ease-out 2s infinite}
+.chart-line{margin-top:30px;width:100%;height:230px;display:block}
+
+/* CARDS */
+.cards{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:36px;margin-top:80px}
+.card{border-radius:30px;padding:48px 44px 50px;background:var(--card);border:2px solid var(--card-line)}
+.t-light .card,.t-sand .card{box-shadow:0 30px 60px -38px color-mix(in srgb,var(--ink) 38%,transparent)}
+.card .ic{width:88px;height:88px;border-radius:24px;background:var(--hot);display:grid;place-items:center}
+.card .ic svg{width:46px;height:46px;stroke:var(--hot-fg);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.card h3{margin-top:36px;font:700 44px/1.08 var(--display);letter-spacing:-.025em}
+.card p{margin-top:16px;font:400 26px/1.4 var(--sans);color:var(--muted)}
+
+/* STEP BY STEP (3 columns) */
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:80px}
+.steps3 .s{padding-top:30px;border-top:4px solid var(--hot)}
+.steps3 .s .n{font:700 22px var(--display);letter-spacing:.16em;color:var(--hot)}
+.steps3 .s h3{margin-top:18px;font:700 54px/1.05 var(--display);letter-spacing:-.03em}
+.steps3 .s p{margin-top:16px;font:400 26px/1.4 var(--sans);color:var(--muted)}
+
+/* QUOTE */
+.quote-mark{font:700 380px/.6 var(--display);color:var(--hot);height:170px}
+.quote{font:700 76px/1.1 var(--display);letter-spacing:-.03em;max-width:1500px;text-wrap:balance}
+.who{margin-top:56px;display:flex;align-items:center;gap:22px}
+.who .av{width:72px;height:72px;border-radius:50%;background:var(--hot);display:grid;place-items:center;color:var(--hot-fg);font:700 28px var(--display)}
+.who .nm{font:700 28px var(--display)}.who .rl{font:400 22px var(--sans);color:var(--muted)}
+
+/* FULL-SCREEN PHOTO */
+.photo-bg{position:absolute;inset:0;z-index:0}
+.photo-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.slide.active .photo-bg img{animation:kenburns 9s ease-out forwards}
+@keyframes kenburns{to{transform:scale(1)}}
+.photo-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 92%,transparent) 0%,color-mix(in srgb,var(--ink) 60%,transparent) 45%,transparent 80%)}
+
+/* SPEECH BUBBLES */
+.chat{display:flex;flex-direction:column;gap:28px}
+.msg{width:fit-content;max-width:90%;background:var(--surface);border:3px solid var(--solid);border-radius:32px 32px 32px 8px;padding:20px 30px 26px;
+  box-shadow:8px 8px 0 var(--hot);opacity:0;transform:scale(.6) translateY(24px);transform-origin:0 100%}
+.msg.right{align-self:flex-end;border-radius:32px 32px 8px 32px;transform-origin:100% 100%}
+.msg .who-tag{display:inline-block;font:700 15px var(--display);letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:#fff;padding:7px 14px;border-radius:99px;margin-bottom:12px}
+.msg p{font:500 32px/1.25 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.msg.hot{background:var(--hot);border-color:var(--hot);box-shadow:8px 8px 0 var(--solid)}
+.msg.hot p{color:var(--hot-fg)}
+.msg.hot .who-tag{background:var(--hot-fg);color:var(--hot)}
+.slide.active .msg{animation:fadeUp .75s cubic-bezier(.2,1.5,.4,1) forwards;animation-delay:calc(.9s + var(--i,0)*.6s)}
+
+/* TRANSFORMATION (shape change on a step: silos → shared table) */
+.swap-title{position:relative;height:90px}
+.swap-title .title{position:absolute;left:0;top:0;white-space:nowrap;max-width:none}
+.st-a{transition:opacity .45s var(--ease),transform .55s var(--ease)}
+.slide.step-1 .st-a{opacity:0;transform:translateY(-50px)}
+.st-b{opacity:0;transform:translateY(50px);transition:opacity .6s var(--ease) .55s,transform .8s var(--ease) .55s}
+.slide.step-1 .st-b{opacity:1;transform:none}
+.morph-svg{display:block;width:1620px;height:608px;overflow:visible;margin-top:44px}
+.silo{transform-box:fill-box;transform-origin:50% 100%;transition:transform .65s var(--ease),opacity .5s var(--ease);transition-delay:calc(var(--i)*.05s)}
+.silo .sb{fill:var(--card);stroke:var(--card-line);stroke-width:2}
+.silo .st{fill:var(--hot)}
+.slide.step-1 .silo{transform:scaleY(0);opacity:0}
+.person{transform:translate(var(--x0),var(--y0));transition:transform 1.15s cubic-bezier(.65,0,.25,1);transition-delay:calc(.2s + var(--i)*.07s)}
+.slide.step-1 .person{transform:translate(var(--x1),var(--y1))}
+.person circle{fill:var(--solid);stroke:var(--solid);stroke-width:2.5;transition:fill .5s 1.2s,stroke .5s 1.2s}
+.slide.step-1 .person circle{stroke:var(--hot)}
+.person text{fill:var(--solid-fg);font:600 21px var(--display);text-anchor:middle;dominant-baseline:central}
+.hub{opacity:0;transition:opacity .6s var(--ease) .8s}
+.slide.step-1 .hub{opacity:1}
+.hub .tbl{fill:color-mix(in srgb,var(--hot) 8%,transparent);stroke:var(--hot);stroke-width:3;stroke-dasharray:8 12}
+.hubcore{transform-box:fill-box;transform-origin:center;transform:scale(.2);transition:transform .9s var(--spring) 1.15s}
+.slide.step-1 .hubcore{transform:scale(1)}
+.hubcore text{fill:var(--hot-fg);font:700 26px var(--display);text-anchor:middle;dominant-baseline:central;letter-spacing:.08em}
+
+/* SECOND-LANGUAGE TERM ON A SECTION DIVIDER */
+.en{font:600 44px var(--display);letter-spacing:.02em;color:var(--muted);margin-top:22px}
+
+/* CLOSING */
+.closing .title-xl{max-width:1400px}
+.closing .thanks{margin-top:70px;display:flex;align-items:center;gap:26px;font:700 30px var(--display)}
+.closing .thanks i{width:70px;height:4px;background:var(--hot)}
+</style>
+</head>
+<body>
+<main id="stage" data-foot="Slide Guide · by elifka" data-progress="both">
+
+<!-- =====================================================================
+     SLIDES — each <section class="slide ..."> is one slide.
+     Theme: t-brand (main color) · t-light (light) · t-sand (tinted)
+     Motion: .mask>.rise (title line), .fx / .fx-l / .fx-s (fade in),
+             .stagger (children in turn), .pop, style="--d:.3s" (delay)
+     ===================================================================== -->
+
+<!-- COVER (topic cover: noise → signal) — the default kind of cover -->
+<section class="slide t-light cover" data-label="Cover">
+  <div class="art cover-sig" aria-hidden="true">
+    <svg viewBox="0 0 900 700">
+      <g class="pop" style="--d:0.20s"><circle class="bob" style="--i:0;fill:var(--accent)" cx="130" cy="189" r="7" fill-opacity=".35"/></g>
+      <g class="pop" style="--d:0.23s"><circle class="bob" style="--i:1;fill:var(--ink)" cx="52" cy="388" r="9" fill-opacity=".35"/></g>
+      <g class="pop" style="--d:0.26s"><circle class="bob" style="--i:2;fill:var(--accent)" cx="162" cy="231" r="13" fill-opacity=".35"/></g>
+      <g class="pop" style="--d:0.29s"><circle class="bob" style="--i:3;fill:var(--ink)" cx="62" cy="223" r="7" fill-opacity=".8"/></g>
+      <g class="pop" style="--d:0.32s"><circle class="bob" style="--i:4;fill:var(--ink)" cx="37" cy="222" r="9" fill-opacity=".55"/></g>
+      <g class="pop" style="--d:0.35s"><circle class="bob" style="--i:5;fill:var(--ink)" cx="204" cy="383" r="9" fill-opacity=".35"/></g>
+      <g class="pop" style="--d:0.38s"><circle class="bob" style="--i:0;fill:var(--ink)" cx="237" cy="291" r="7" fill-opacity=".8"/></g>
+      <g class="pop" style="--d:0.41s"><circle class="bob" style="--i:1;fill:var(--ink)" cx="90" cy="433" r="13" fill-opacity=".55"/></g>
+      <g class="pop" style="--d:0.44s"><circle class="bob" style="--i:2;fill:var(--ink)" cx="334" cy="286" r="9" fill-opacity=".35"/></g>
+      <g class="pop" style="--d:0.47s"><circle class="bob" style="--i:3;fill:var(--accent)" cx="103" cy="384" r="13" fill-opacity=".55"/></g>
+      <g class="pop" style="--d:0.50s"><circle class="bob" style="--i:4;fill:var(--ink)" cx="118" cy="571" r="7" fill-opacity=".8"/></g>
+      <g class="pop" style="--d:0.53s"><circle class="bob" style="--i:5;fill:var(--ink)" cx="277" cy="190" r="13" fill-opacity=".55"/></g>
+      <g class="pop" style="--d:0.56s"><circle class="bob" style="--i:0;fill:var(--ink)" cx="247" cy="472" r="11" fill-opacity=".55"/></g>
+      <g class="pop" style="--d:0.59s"><circle class="bob" style="--i:1;fill:var(--accent)" cx="222" cy="387" r="13" fill-opacity=".35"/></g>
+      <g class="pop" style="--d:0.62s"><circle class="bob" style="--i:2;fill:var(--accent)" cx="341" cy="338" r="7" fill-opacity=".35"/></g>
+      <g class="pop" style="--d:0.65s"><circle class="bob" style="--i:3;fill:var(--accent)" cx="125" cy="386" r="13" fill-opacity=".55"/></g>
+      <g class="pop" style="--d:0.68s"><circle class="bob" style="--i:4;fill:var(--ink)" cx="322" cy="280" r="13" fill-opacity=".55"/></g>
+      <g class="pop" style="--d:0.71s"><circle class="bob" style="--i:5;fill:var(--accent)" cx="60" cy="147" r="11" fill-opacity=".35"/></g>
+      <g class="pop" style="--d:0.74s"><circle class="bob" style="--i:0;fill:var(--ink)" cx="155" cy="542" r="13" fill-opacity=".35"/></g>
+      <g class="pop" style="--d:0.77s"><circle class="bob" style="--i:1;fill:var(--accent)" cx="157" cy="248" r="9" fill-opacity=".55"/></g>
+      <g class="pop" style="--d:0.80s"><circle class="bob" style="--i:2;fill:var(--accent)" cx="115" cy="311" r="11" fill-opacity=".8"/></g>
+      <g class="pop" style="--d:0.83s"><circle class="bob" style="--i:3;fill:var(--ink)" cx="346" cy="189" r="9" fill-opacity=".35"/></g>
+      <g class="pop" style="--d:0.86s"><circle class="bob" style="--i:4;fill:var(--ink)" cx="99" cy="343" r="9" fill-opacity=".55"/></g>
+      <g class="pop" style="--d:0.89s"><circle class="bob" style="--i:5;fill:var(--ink)" cx="70" cy="366" r="11" fill-opacity=".35"/></g>
+      <g class="pop" style="--d:0.92s"><circle class="bob" style="--i:0;fill:var(--accent)" cx="195" cy="404" r="7" fill-opacity=".55"/></g>
+      <g class="pop" style="--d:0.95s"><circle class="bob" style="--i:1;fill:var(--ink)" cx="285" cy="522" r="13" fill-opacity=".55"/></g>
+      <g class="pop" style="--d:0.98s"><circle class="bob" style="--i:2;fill:var(--ink)" cx="55" cy="412" r="7" fill-opacity=".35"/></g>
+      <g class="pop" style="--d:1.01s"><circle class="bob" style="--i:3;fill:var(--ink)" cx="91" cy="195" r="11" fill-opacity=".8"/></g>
+      <g class="pop" style="--d:1.04s"><circle class="bob" style="--i:4;fill:var(--ink)" cx="20" cy="190" r="7" fill-opacity=".55"/></g>
+      <g class="pop" style="--d:1.07s"><circle class="bob" style="--i:5;fill:var(--ink)" cx="44" cy="216" r="13" fill-opacity=".35"/></g>
+      <g class="pop" style="--d:1.10s"><circle class="bob" style="--i:0;fill:var(--ink)" cx="345" cy="397" r="13" fill-opacity=".35"/></g>
+      <g class="pop" style="--d:1.13s"><circle class="bob" style="--i:1;fill:var(--ink)" cx="186" cy="570" r="13" fill-opacity=".55"/></g>
+      <g class="pop" style="--d:1.16s"><circle class="bob" style="--i:2;fill:var(--accent)" cx="69" cy="465" r="11" fill-opacity=".55"/></g>
+      <g class="pop" style="--d:1.19s"><circle class="bob" style="--i:3;fill:var(--ink)" cx="75" cy="131" r="11" fill-opacity=".35"/></g>
+      <path class="draw" pathLength="1" style="stroke:var(--ink);--d:0.90s" d="M300 170 C360 170 380 350 430 350" fill="none" stroke-opacity=".25" stroke-width="3"/><path class="draw" pathLength="1" style="stroke:var(--ink);--d:0.98s" d="M300 260 C360 260 380 350 430 350" fill="none" stroke-opacity=".25" stroke-width="3"/><path class="draw" pathLength="1" style="stroke:var(--ink);--d:1.06s" d="M300 350 C360 350 380 350 430 350" fill="none" stroke-opacity=".25" stroke-width="3"/><path class="draw" pathLength="1" style="stroke:var(--ink);--d:1.14s" d="M300 440 C360 440 380 350 430 350" fill="none" stroke-opacity=".25" stroke-width="3"/><path class="draw" pathLength="1" style="stroke:var(--ink);--d:1.22s" d="M300 530 C360 530 380 350 430 350" fill="none" stroke-opacity=".25" stroke-width="3"/>
+      <rect data-morph="disc" data-morph-mode="box" class="fx-s" style="--d:.6s;fill:var(--brand)" x="420" y="110" width="44" height="480" rx="22"/>
+      <path class="draw" pathLength="1" style="--d:1.4s;stroke:var(--accent)" d="M470 350 L476 348 L482 343 L488 334 L494 323 L500 310 L506 297 L512 284 L518 274 L524 267 L530 264 L536 274 L542 287 L548 303 L554 321 L560 339 L566 359 L572 377 L578 395 L584 411 L590 424 L596 435 L602 442 L608 445 L614 444 L620 440 L626 432 L632 420 L638 406 L644 389 L650 371 L656 352 L662 333 L668 315 L674 298 L680 283 L686 271 L692 262 L698 257 L704 255 L710 257 L716 264 L722 273 L728 286 L734 301 L740 319 L746 337 L752 356 L758 375 L764 393 L770 409 L776 423 L782 434 L788 441 L794 445 L800 444 L806 440 L812 433 L818 422 L824 408 L830 391 L836 373 L842 354 L848 335 L854 317 L860 299 L866 284 L872 272 L878 263 L884 257 L890 255" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle r="14" stroke-width="5" class="fade" style="fill:var(--hot);stroke:var(--ink);--d:2.6s"><animateMotion dur="4s" repeatCount="indefinite" path="M470 350 L476 348 L482 343 L488 334 L494 323 L500 310 L506 297 L512 284 L518 274 L524 267 L530 264 L536 274 L542 287 L548 303 L554 321 L560 339 L566 359 L572 377 L578 395 L584 411 L590 424 L596 435 L602 442 L608 445 L614 444 L620 440 L626 432 L632 420 L638 406 L644 389 L650 371 L656 352 L662 333 L668 315 L674 298 L680 283 L686 271 L692 262 L698 257 L704 255 L710 257 L716 264 L722 273 L728 286 L734 301 L740 319 L746 337 L752 356 L758 375 L764 393 L770 409 L776 423 L782 434 L788 441 L794 445 L800 444 L806 440 L812 433 L818 422 L824 408 L830 391 L836 373 L842 354 L848 335 L854 317 L860 299 L866 284 L872 272 L878 263 L884 257 L890 255"/></circle>
+      <text x="190" y="650" text-anchor="middle" class="cl fade" style="--d:1.8s">Noise</text>
+      <text x="680" y="650" text-anchor="middle" class="cl fade" style="--d:2.2s;fill:var(--accent)">Signal</text>
+    </svg>
+  </div>
+  <div class="kicker"><span class="n">Slide guide</span><span class="rule"></span>by elifka</div>
+  <h1 class="title-xl" style="max-width:1000px">
+    <span class="mask"><span class="rise">From noise</span></span>
+    <span class="mask"><span class="rise y" style="--d:.12s">to signal.</span></span>
+  </h1>
+  <p class="sub fx mt-m" style="--d:.5s;max-width:18em">The cover visual comes from the topic: here, noise → signal for a data deck.</p>
+  <div class="meta fx" style="--d:.7s"><span>Date</span><i></i><span>Team name</span></div>
+</section>
+
+<!-- AGENDA -->
+<section class="slide t-brand" data-label="Agenda">
+  <div class="art morph-bg" data-morph="disc" data-morph-mode="box" aria-hidden="true"></div>
+  <div class="kicker"><span class="n">00</span><span class="rule"></span>Agenda</div>
+  <h2 class="title"><span class="mask"><span class="rise">Four rules, the same in every deck.</span></span></h2>
+  <div class="agenda stagger" style="--base:.7s">
+    <div class="it"><span class="num">01</span><span class="txt">The title is the message</span></div>
+    <div class="it"><span class="num">02</span><span class="txt">At most 40 words a slide</span></div>
+    <div class="it"><span class="num">03</span><span class="txt">Numbers become visuals</span></div>
+    <div class="it"><span class="num">04</span><span class="txt">Everything arrives in motion</span></div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="slide t-light" data-label="Comparison">
+  <div class="kicker"><span class="n">01</span><span class="rule"></span>Title</div>
+  <h2 class="title"><span class="mask"><span class="rise">A title states the <span class="hl">message,</span> not the topic.</span></span></h2>
+  <div class="vs">
+    <div class="vs-card vs-bad fx-l" style="--d:.5s"><div class="mark">✕</div>
+      <div class="label">Topic title</div>
+      <div class="say"><span class="strike" style="--d:.3s">Third-quarter sales</span></div>
+    </div>
+    <div class="vs-card vs-good fx-s" style="--d:.9s"><div class="mark">✓</div>
+      <div class="label">Message title</div>
+      <div class="say">Sales grew 20%, driven by new customers.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BIG NUMBER -->
+<section class="slide t-brand" data-label="Big number">
+  <div class="kicker"><span class="n">02</span><span class="rule"></span>Less text</div>
+  <div class="split-4060">
+    <div class="stack">
+      <div class="bignum fx-s" style="--d:.2s"><span data-count="40">40</span></div>
+      <div class="label bignum-cap fx" style="--d:.6s">words / slide</div>
+    </div>
+    <div class="stack">
+      <h2 class="title"><span class="mask"><span class="rise">A slide never exceeds <span class="y">40 words,</span> title included.</span></span></h2>
+      <p class="sub fx mt-m" style="--d:.7s">The speaker tells the rest.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HORIZONTAL BARS -->
+<section class="slide t-light" data-label="Bar chart">
+  <div class="kicker"><span class="n">03</span><span class="rule"></span>Data</div>
+  <div class="row gap-m" style="justify-content:space-between;align-items:flex-end">
+    <h2 class="title" style="max-width:1300px"><span class="mask"><span class="rise">Turn numbers into charts; the eye sees the gap before the table does.</span></span></h2>
+    <span class="tag fx" style="--d:.8s;flex:none">Sample data</span>
+  </div>
+  <div class="bars">
+    <div class="bar-row hot" style="--i:0"><span class="bl">Referral</span><div class="bar-track"><div class="bar-fill" style="--v:100"><span>50K</span></div></div></div>
+    <div class="bar-row" style="--i:1"><span class="bl">Search</span><div class="bar-track"><div class="bar-fill" style="--v:70"><span>35K</span></div></div></div>
+    <div class="bar-row" style="--i:2"><span class="bl">Social media</span><div class="bar-track"><div class="bar-fill" style="--v:40"><span>20K</span></div></div></div>
+    <div class="bar-row" style="--i:3"><span class="bl">Email</span><div class="bar-track"><div class="bar-fill" style="--v:20"><span>10K</span></div></div></div>
+  </div>
+</section>
+
+<!-- RING -->
+<section class="slide t-brand" data-label="Ring">
+  <div class="kicker"><span class="n">03</span><span class="rule"></span>Data</div>
+  <div class="split-4060">
+    <div class="donut fx-s" style="--v:75;--d:.1s">
+      <svg viewBox="0 0 200 200"><circle class="trk" cx="100" cy="100" r="76"/><circle class="val" cx="100" cy="100" r="76" pathLength="100" style="--v:75"/></svg>
+      <div class="ctr"><span data-count="75" data-suffix="%">75%</span></div>
+    </div>
+    <div class="stack">
+      <h2 class="title"><span class="mask"><span class="rise">For a share, use a ring: one number, one color.</span></span></h2>
+      <p class="sub fx mt-m" style="--d:.7s">Sample data: three in four people come back in week one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FUNNEL -->
+<section class="slide t-light" data-label="Funnel">
+  <div class="kicker"><span class="n">03</span><span class="rule"></span>Data</div>
+  <div class="row gap-m" style="justify-content:space-between;align-items:flex-end">
+    <h2 class="title" style="max-width:1300px"><span class="mask"><span class="rise">Where is the loss? Show a funnel, mark the bottleneck.</span></span></h2>
+    <span class="tag fx" style="--d:.8s;flex:none">Sample data</span>
+  </div>
+  <div class="funnel">
+    <div class="fn" style="--i:0"><div class="shape" style="--w:100"><span>Download</span><b>100K</b></div><span class="drop"></span></div>
+    <div class="fn" style="--i:1"><div class="shape" style="--w:80"><span>Sign-up</span><b>80K</b></div><span class="drop">−20%</span></div>
+    <div class="fn" style="--i:2"><div class="shape" style="--w:62"><span>Setup</span><b>50K</b></div><span class="drop">−38%</span></div>
+    <div class="fn hot" style="--i:3"><div class="shape" style="--w:46"><span>First use</span><b>20K</b></div><span class="drop hot"><span class="tag solid" style="font-size:20px;padding:12px 20px">Biggest loss −60%</span></span></div>
+    <div class="fn" style="--i:4"><div class="shape" style="--w:36"><span>Membership</span><b>15K</b></div><span class="drop">−25%</span></div>
+  </div>
+</section>
+
+<!-- CYCLE -->
+<section class="slide t-brand" data-label="Cycle">
+  <div class="kicker"><span class="n">03</span><span class="rule"></span>Process</div>
+  <div class="split-6040">
+    <div class="stack">
+      <h2 class="title"><span class="mask"><span class="rise">Draw the flow of a process; if it repeats, <span class="y">let it turn.</span></span></span></h2>
+      <p class="sub fx mt-m" style="--d:.7s">Each step lights up in turn, so the audience can follow.</p>
+    </div>
+    <svg class="cycle fx-s" viewBox="0 0 760 760" style="--d:.2s" aria-hidden="true">
+      <circle class="flow" cx="380" cy="380" r="270" fill="none" stroke-width="3" style="stroke:var(--hot)"/>
+      <g class="spin" style="--o:380px 380px;--dur:12s"><path d="M380 98 l18 12 -18 12z" style="fill:var(--hot)"/></g>
+      <circle cx="380" cy="380" r="110" stroke-width="2" style="fill:var(--card);stroke:var(--card-line)"/>
+      <text x="380" y="380" style="fill:var(--fg);font-size:26px;font-weight:700;letter-spacing:.14em">REPEAT</text>
+      <g class="node" style="--i:0"><circle cx="380" cy="110" r="76"/><text x="380" y="110">Discover</text></g>
+      <g class="node" style="--i:1"><circle cx="637" cy="297" r="76"/><text x="637" y="297">Idea</text></g>
+      <g class="node" style="--i:2"><circle cx="539" cy="598" r="76"/><text x="539" y="598">Build</text></g>
+      <g class="node" style="--i:3"><circle cx="221" cy="598" r="76"/><text x="221" y="598">Launch</text></g>
+      <g class="node" style="--i:4"><circle cx="123" cy="297" r="76"/><text x="123" y="297">Learn</text></g>
+    </svg>
+  </div>
+</section>
+
+<!-- BEFORE / NOW -->
+<section class="slide t-sand" data-label="Before / Now">
+  <div class="kicker"><span class="n">03</span><span class="rule"></span>Change</div>
+  <h2 class="title"><span class="mask"><span class="rise">We used to work in turn; now we share one table.</span></span></h2>
+  <div class="ba">
+    <div class="ba-row fx-l" style="--d:.6s"><span class="label">Before</span>
+      <div class="chips old"><span class="chip">Strategy</span><span class="arw">→</span><span class="chip">Design</span><span class="arw">→</span><span class="chip">Development</span><span class="arw">→</span><span class="chip">Marketing</span></div>
+    </div>
+    <div class="ba-row fx-l" style="--d:1.2s"><span class="label">Now</span>
+      <div class="chips now stagger" style="--base:1.5s;--gap:.08s"><span class="chip">Strategy</span><span class="chip">Design</span><span class="chip">Development</span><span class="chip">Marketing</span><span class="chip">Analytics</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSFORMATION · changes shape on a step (→ moves to the table) -->
+<section class="slide t-brand" data-label="Transformation" data-steps="1">
+  <div class="kicker"><span class="n">03</span><span class="rule"></span>Silos and teams</div>
+  <div class="swap-title">
+    <h2 class="title st-a"><span class="mask"><span class="rise">In silos, everyone runs in their own lane.</span></span></h2>
+    <h2 class="title st-b"><span class="y">Good products</span> take a team.</h2>
+  </div>
+  <svg class="morph-svg" viewBox="0 0 1600 600" aria-hidden="true">
+      <g class="silo" style="--i:0"><rect class="sb" x="70" y="30" width="200" height="540" rx="26"/><rect class="st" x="70" y="30" width="200" height="10" rx="5"/></g>
+      <g class="silo" style="--i:1"><rect class="sb" x="322" y="30" width="200" height="540" rx="26"/><rect class="st" x="322" y="30" width="200" height="10" rx="5"/></g>
+      <g class="silo" style="--i:2"><rect class="sb" x="574" y="30" width="200" height="540" rx="26"/><rect class="st" x="574" y="30" width="200" height="10" rx="5"/></g>
+      <g class="silo" style="--i:3"><rect class="sb" x="826" y="30" width="200" height="540" rx="26"/><rect class="st" x="826" y="30" width="200" height="10" rx="5"/></g>
+      <g class="silo" style="--i:4"><rect class="sb" x="1078" y="30" width="200" height="540" rx="26"/><rect class="st" x="1078" y="30" width="200" height="10" rx="5"/></g>
+      <g class="silo" style="--i:5"><rect class="sb" x="1330" y="30" width="200" height="540" rx="26"/><rect class="st" x="1330" y="30" width="200" height="10" rx="5"/></g>
+      <g class="hub">
+        <ellipse class="tbl" cx="800" cy="320" rx="440" ry="215"/>
+        <circle class="pulse" cx="800" cy="320" r="110" fill="none" stroke-width="3" style="stroke:var(--hot)"/>
+        <g class="hubcore"><circle cx="800" cy="320" r="110" style="fill:var(--hot)"/><text x="800" y="304">SHARED</text><text x="800" y="338">GOAL</text></g>
+      </g>
+      <g class="person" style="--i:0;--x0:170px;--y0:330px;--x1:419px;--y1:212px"><g class="svg-pop" style="--d:0.50s"><g class="bob" style="--i:0"><circle r="68"/><text>Strategy</text></g></g></g>
+      <g class="person" style="--i:1;--x0:422px;--y0:330px;--x1:419px;--y1:428px"><g class="svg-pop" style="--d:0.58s"><g class="bob" style="--i:1"><circle r="68"/><text>Product</text></g></g></g>
+      <g class="person" style="--i:2;--x0:674px;--y0:330px;--x1:800px;--y1:105px"><g class="svg-pop" style="--d:0.66s"><g class="bob" style="--i:2"><circle r="68"/><text>Design</text></g></g></g>
+      <g class="person" style="--i:3;--x0:926px;--y0:330px;--x1:800px;--y1:535px"><g class="svg-pop" style="--d:0.74s"><g class="bob" style="--i:3"><circle r="68"/><text>Software</text></g></g></g>
+      <g class="person" style="--i:4;--x0:1178px;--y0:330px;--x1:1181px;--y1:212px"><g class="svg-pop" style="--d:0.82s"><g class="bob" style="--i:4"><circle r="68"/><text>Analytics</text></g></g></g>
+      <g class="person" style="--i:5;--x0:1430px;--y0:330px;--x1:1181px;--y1:428px"><g class="svg-pop" style="--d:0.90s"><g class="bob" style="--i:5"><circle r="68"/><text>Marketing</text></g></g></g>
+  </svg>
+  <div class="step-hint">→ to the table</div>
+</section>
+
+<!-- SPEECH BUBBLES -->
+<section class="slide t-light" data-label="Speech bubbles">
+  <div class="kicker"><span class="n">03</span><span class="rule"></span>In practice</div>
+  <div class="split-4060">
+    <div class="stack">
+      <h2 class="title"><span class="mask"><span class="rise">For a dialogue, use bubbles: who said what, in order.</span></span></h2>
+    </div>
+    <div class="chat">
+      <div class="msg" style="--i:0"><span class="who-tag">Marketing</span><p>We lose people at sign-up.</p></div>
+      <div class="msg right" style="--i:1"><span class="who-tag">Design</span><p>Could permissions come last?</p></div>
+      <div class="msg" style="--i:2"><span class="who-tag">Software</span><p>We can test it this week.</p></div>
+      <div class="msg right hot" style="--i:3"><span class="who-tag">Analytics</span><p>Let's read the results on Friday.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="slide t-brand" data-label="Timeline">
+  <div class="kicker"><span class="n">03</span><span class="rule"></span>Time</div>
+  <h2 class="title"><span class="mask"><span class="rise">Put time on a line and light up today.</span></span></h2>
+  <div class="tl stagger" style="--n:4;--base:1s;--gap:.5s">
+    <div class="tl-i"><div class="dot">1</div><span class="when">January</span><h3>Pilot</h3></div>
+    <div class="tl-i"><div class="dot">2</div><span class="when">April</span><h3>First results</h3></div>
+    <div class="tl-i"><div class="dot">3</div><span class="when">July</span><h3>Rollout</h3></div>
+    <div class="tl-i now"><div class="dot">4</div><span class="when">October</span><h3>We are here</h3></div>
+  </div>
+</section>
+
+<!-- SECTION DIVIDER -->
+<section class="slide t-sand" data-label="Section divider">
+  <div class="section-wrap">
+    <div class="section-num fx-s" style="--d:.1s" data-morph="sec-04">04</div>
+    <h2 class="title-l"><span class="mask"><span class="rise" style="--d:.2s">Showing screens</span></span></h2>
+  </div>
+</section>
+
+<!-- PHONE MOCKUP -->
+<section class="slide t-light" data-label="Phone mockup">
+  <div class="kicker"><span class="n" data-morph="sec-04">04</span><span class="rule"></span>Screens</div>
+  <div class="split">
+    <div class="stack">
+      <h2 class="title"><span class="mask"><span class="rise">Never show a bare screen: frame it and point to one thing.</span></span></h2>
+    </div>
+    <div class="mock-wrap fx" style="--d:.4s">
+      <div class="phone bob"><div class="screen">
+        <span class="ui-sm">Welcome back</span>
+        <span class="ui-h">Robin</span>
+        <div class="ui-card"><div class="ui-row"><span>Weekly goal</span><span style="color:var(--accent)">100%</span></div><div class="ui-bar"><i></i></div><span class="ui-sm" style="font-size:15px">7 days in a row · 210 minutes</span></div>
+        <div class="ui-grid">
+          <span style="--c1:var(--tint);--c2:var(--mid)"></span><span style="--c1:var(--sand);--c2:var(--tint)"></span><span style="--c1:var(--mid);--c2:var(--accent)"></span><span style="--c1:var(--wash);--c2:var(--sand)"></span><span style="--c1:var(--accent);--c2:var(--ink)"></span><span style="--c1:var(--tint);--c2:var(--sand)"></span><span style="--c1:var(--mid);--c2:var(--tint)"></span><span style="--c1:var(--sand);--c2:var(--mid)"></span><span style="--c1:var(--accent);--c2:var(--mid)"></span>
+        </div>
+        <div class="ui-btn">Complete today</div>
+      </div></div>
+      <div class="callout" style="top:205px;right:calc(50% + 175px);flex-direction:row-reverse;--from:right;--d:0s"><span class="dotc"></span><span class="line"></span><span class="bubble">Motivating summary</span></div>
+      <div class="callout" style="bottom:52px;right:calc(50% + 175px);flex-direction:row-reverse;--from:right;--d:.5s"><span class="dotc"></span><span class="line"></span><span class="bubble">One clear action</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD MOCKUP -->
+<section class="slide t-brand" data-label="Dashboard mockup">
+  <div class="kicker"><span class="n">04</span><span class="rule"></span>Screens</div>
+  <h2 class="title" style="max-width:1400px"><span class="mask"><span class="rise">Frame the dashboard and mark the number that matters.</span></span></h2>
+  <div class="browser fx mt-m" style="--d:.5s">
+    <div class="bar"><i></i><i></i><i></i><span class="url">sample data · weekly summary</span></div>
+    <div class="body">
+      <div class="kpis">
+        <div class="kpi"><div class="k">Active users</div><div class="v"><span data-count="18.5" data-decimals="1" data-suffix="K">18.5K</span></div><div class="d">▲ 5%</div></div>
+        <div class="kpi focus"><div class="k">Conversion</div><div class="v"><span data-count="6.4" data-decimals="1" data-suffix="%">6.4%</span></div><div class="d">▲ 1.2 pts</div></div>
+        <div class="kpi"><div class="k">Churn</div><div class="v"><span data-count="3" data-suffix="%">3%</span></div><div class="d">▼ 0.5 pts</div></div>
+      </div>
+      <svg class="chart-line" viewBox="0 0 1240 230" preserveAspectRatio="none" aria-hidden="true">
+        <g stroke-width="2" style="stroke:var(--sand)"><line x1="0" y1="20" x2="1240" y2="20"/><line x1="0" y1="115" x2="1240" y2="115"/><line x1="0" y1="210" x2="1240" y2="210"/></g>
+        <path class="fx" style="fill:color-mix(in srgb,var(--accent) 12%,transparent);--d:1.6s" d="M0 190 C120 180 180 160 260 165 S420 120 520 130 S700 90 800 95 S980 40 1080 50 S1200 28 1240 22 L1240 210 L0 210Z"/>
+        <path class="draw" pathLength="1" style="stroke:var(--accent);--d:.9s" d="M0 190 C120 180 180 160 260 165 S420 120 520 130 S700 90 800 95 S980 40 1080 50 S1200 28 1240 22" fill="none" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ECOSYSTEM (ORBIT) -->
+<section class="slide t-brand" data-label="Ecosystem">
+  <div class="kicker"><span class="n">05</span><span class="rule"></span>Structure</div>
+  <div class="split-4060">
+    <div class="stack">
+      <h2 class="title"><span class="mask"><span class="rise">Explain an ecosystem from its center; the parts orbit it.</span></span></h2>
+    </div>
+    <svg class="orbit" viewBox="0 0 760 760" aria-hidden="true">
+      <g class="spin" style="--o:380px 380px;--dur:70s"><circle cx="380" cy="380" r="250" fill="none" stroke-width="2" stroke-dasharray="4 12" style="stroke:var(--line)"/></g>
+      <g stroke-width="2.5" style="stroke:var(--hot)" opacity=".7">
+        <line class="flow" x1="380" y1="380" x2="380" y2="130"/><line class="flow" x1="380" y1="380" x2="597" y2="255"/><line class="flow" x1="380" y1="380" x2="597" y2="505"/>
+        <line class="flow" x1="380" y1="380" x2="380" y2="630"/><line class="flow" x1="380" y1="380" x2="163" y2="505"/><line class="flow" x1="380" y1="380" x2="163" y2="255"/>
+      </g>
+      <circle class="pulse core-c" cx="380" cy="380" r="120"/>
+      <g class="svg-pop" style="--d:.2s"><circle class="core-c" cx="380" cy="380" r="120"/><text class="core-t" x="380" y="380">TEAM</text></g>
+      <g class="node bob" style="--i:0"><g class="svg-pop" style="--d:.5s"><circle cx="380" cy="130" r="80"/><text x="380" y="130">Product</text></g></g>
+      <g class="node bob" style="--i:1"><g class="svg-pop" style="--d:.6s"><circle cx="597" cy="255" r="80"/><text x="597" y="255">Design</text></g></g>
+      <g class="node bob" style="--i:2"><g class="svg-pop" style="--d:.7s"><circle cx="597" cy="505" r="80"/><text x="597" y="505">Software</text></g></g>
+      <g class="node bob" style="--i:3"><g class="svg-pop" style="--d:.8s"><circle cx="380" cy="630" r="80"/><text x="380" y="630">Analytics</text></g></g>
+      <g class="node bob" style="--i:4"><g class="svg-pop" style="--d:.9s"><circle cx="163" cy="505" r="80"/><text x="163" y="505">Marketing</text></g></g>
+      <g class="node bob" style="--i:5"><g class="svg-pop" style="--d:1s"><circle cx="163" cy="255" r="80"/><text x="163" y="255">Strategy</text></g></g>
+    </svg>
+  </div>
+</section>
+
+<!-- CARDS -->
+<section class="slide t-light" data-label="Cards">
+  <div class="kicker"><span class="n">05</span><span class="rule"></span>Ideas</div>
+  <h2 class="title"><span class="mask"><span class="rise">Three ideas, three cards: an icon, two words, one sentence.</span></span></h2>
+  <div class="cards stagger" style="--n:3;--base:.8s;--gap:.18s">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></div><h3>One message</h3><p>The title says it all.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Visual first</h3><p>Numbers become charts.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Motion</h3><p>Elements arrive in turn.</p></div>
+  </div>
+</section>
+
+<!-- STEP BY STEP -->
+<section class="slide t-brand" data-label="Step by step" data-steps="3">
+  <div class="kicker"><span class="n">05</span><span class="rule"></span>Storytelling</div>
+  <h2 class="title"><span class="mask"><span class="rise">Open a complex idea step by step, never all at once.</span></span></h2>
+  <div class="steps3">
+    <div class="s step" data-step="1"><span class="n">01 · PROBLEM</span><h3>Users quit halfway</h3></div>
+    <div class="s step" data-step="2"><span class="n">02 · IDEA</span><h3>Shorten the first step</h3></div>
+    <div class="s step" data-step="3"><span class="n">03 · RESULT</span><h3>Completion went up</h3></div>
+  </div>
+  <div class="step-hint">→ reveal</div>
+</section>
+
+<!-- QUOTE -->
+<section class="slide t-sand" data-label="Quote">
+  <div class="kicker"><span class="n">06</span><span class="rule"></span>Voice</div>
+  <div class="quote-mark fx-s" style="--d:.1s">“</div>
+  <blockquote class="quote"><span class="mask"><span class="rise" style="--d:.2s">People remember one sentence from a talk. Choose which one.</span></span></blockquote>
+  <div class="who fx" style="--d:.8s"><div class="av">T</div><div><div class="nm">Team principle</div><div class="rl">Sample quote</div></div></div>
+</section>
+
+<!-- SPARE COVER (circle) — only if the topic gives no visual idea -->
+<section class="slide t-brand cover" data-label="Spare cover">
+  <div class="art cover-art" aria-hidden="true">
+    <svg viewBox="0 0 600 600">
+      <circle class="svg-pop" cx="300" cy="300" r="250" style="fill:color-mix(in srgb,var(--on-brand) 12%,var(--brand));--d:.05s"/>
+      <circle class="draw" pathLength="1" cx="300" cy="300" r="215" fill="none" stroke-width="2" style="stroke:var(--line);--d:.5s"/>
+      <g class="spin" style="--o:300px 300px;--dur:40s"><circle cx="300" cy="300" r="285" fill="none" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" style="stroke:var(--hot)"/></g>
+      <g class="spin" style="--o:300px 300px;--dur:14s"><circle cx="300" cy="15" r="13" style="fill:var(--hot)"/></g>
+      <rect class="grow-up" style="fill:var(--fg);--i:0" x="140" y="380" width="40" height="60" rx="6" fill-opacity=".35"/>
+      <rect class="grow-up" style="fill:var(--fg);--i:1" x="194" y="335" width="40" height="105" rx="6" fill-opacity=".5"/>
+      <rect class="grow-up" style="fill:var(--fg);--i:2" x="248" y="290" width="40" height="150" rx="6" fill-opacity=".65"/>
+      <rect class="grow-up" style="fill:var(--fg);--i:3" x="302" y="235" width="40" height="205" rx="6" fill-opacity=".8"/>
+      <rect class="grow-up" style="fill:var(--hot);--i:4" x="356" y="155" width="40" height="285" rx="6"/>
+      <polyline class="draw" pathLength="1" style="stroke:var(--fg);--d:1.3s" points="160,350 214,305 268,260 322,205 384,125" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="fade" style="stroke:var(--fg);--d:2.4s" d="M384,125 l-31.4,12.9 M384,125 l-4.5,33.6" fill="none" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="kicker"><span class="n">Spare</span><span class="rule"></span>Ready cover</div>
+  <h1 class="title-xl" style="max-width:1000px">
+    <span class="mask"><span class="rise">Less text.</span></span>
+    <span class="mask"><span class="rise" style="--d:.12s">More <span class="y">impact.</span></span></span>
+  </h1>
+  <p class="sub fx mt-m" style="--d:.5s;max-width:22em">Use this ready cover when the topic gives no visual idea.</p>
+  <div class="meta fx" style="--d:.7s"><span>Date</span><i></i><span>Team name</span></div>
+</section>
+
+<!-- CLOSING -->
+<section class="slide t-brand closing" data-label="Closing">
+  <div class="art cover-art" aria-hidden="true" style="right:-330px">
+    <svg viewBox="0 0 600 600">
+      <circle class="svg-pop" cx="300" cy="300" r="250" style="fill:color-mix(in srgb,var(--on-brand) 12%,var(--brand));--d:.05s"/>
+      <circle class="draw" pathLength="1" cx="300" cy="300" r="215" fill="none" stroke-width="2" style="stroke:var(--line);--d:.4s"/>
+      <g class="spin" style="--o:300px 300px;--dur:40s"><circle cx="300" cy="300" r="285" fill="none" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" style="stroke:var(--hot)"/></g>
+      <g class="spin" style="--o:300px 300px;--dur:14s"><circle cx="300" cy="15" r="13" style="fill:var(--hot)"/></g>
+      <circle class="svg-pop" cx="300" cy="300" r="95" style="fill:var(--hot);--d:.5s"/>
+    </svg>
+  </div>
+  <h2 class="title-xl">
+    <span class="mask"><span class="rise">One sentence.</span></span>
+    <span class="mask"><span class="rise" style="--d:.12s">One visual.</span></span>
+    <span class="mask"><span class="rise y" style="--d:.24s">One message.</span></span>
+  </h2>
+  <div class="thanks fx" style="--d:.9s"><i></i>Thank you</div>
+</section>
+
+<!-- ===== STAGE FRAME (don't touch) ===== -->
+<div class="chrome" aria-hidden="true">
+  <div class="foot"></div>
+  <div class="count"><b>01</b> / 01</div>
+  <div class="progress"><i></i></div>
+</div>
+<div class="debug-badge"></div>
+</main>
+
+<script>
+/* =====================================================================
+   SLIDE ENGINE (JS) — don't edit.
+   Shortcuts: → ↓ space PageDown click = next · ← ↑ PageUp = back
+   Home/End = first/last · F = full screen · D = word/overflow check
+   URL: #5 → open at slide 5 · ?static → final state without motion (for PDF)
+   ===================================================================== */
+(function(){
+  const stage=document.getElementById('stage');
+  const slides=[...stage.querySelectorAll('.slide')];
+  const N=slides.length;
+  const $count=stage.querySelector('.chrome .count');
+  const $bar=stage.querySelector('.chrome .progress i');
+  const $foot=stage.querySelector('.chrome .foot');
+  const $badge=stage.querySelector('.debug-badge');
+  $foot.textContent=stage.dataset.foot||'';
+  const pad=n=>String(n).padStart(2,'0');
+  const params=new URLSearchParams(location.search);
+  if(params.has('static')) stage.classList.add('static');
+
+  // number staggered children with --i
+  stage.querySelectorAll('.stagger').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i)));
+
+  // scaling
+  function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.setProperty('--s',s)}
+  addEventListener('resize',fit);fit();
+
+  // counting numbers
+  const fmt=(v,d)=>new Intl.NumberFormat(document.documentElement.lang||'en',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
+  function countUp(slide){
+    slide.querySelectorAll('[data-count]').forEach(el=>{
+      const to=parseFloat(el.dataset.count),d=+(el.dataset.decimals||0),pre=el.dataset.prefix||'',suf=el.dataset.suffix||'';
+      const out=v=>el.textContent=pre+fmt(v,d)+suf;
+      if(stage.classList.contains('static')){out(to);return}
+      const delay=+(el.dataset.delay||500),dur=+(el.dataset.dur||1500);out(0);
+      clearTimeout(el._t);cancelAnimationFrame(el._r);
+      el._t=setTimeout(()=>{const t0=performance.now();
+        const tick=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);out(to*e);if(p<1)el._r=requestAnimationFrame(tick)};
+        el._r=requestAnimationFrame(tick)},delay);
+    });
+  }
+
+  let cur=0,step=0,busy=false;
+  const stepsOf=s=>+(s.dataset.steps||0);
+  const isStatic=()=>stage.classList.contains('static');
+  function paintSteps(){
+    const s=slides[cur],n=stepsOf(s);
+    s.querySelectorAll('.step').forEach(el=>el.classList.toggle('shown',+el.dataset.step<=step));
+    for(let k=1;k<=n;k++)s.classList.toggle('step-'+k,step>=k);   // for shape changes at slide level
+    // the bar advances on every press: a stepped slide splits its share between steps
+    $bar.style.setProperty('--p',((cur+(step+1)/(n+1))/N*100)+'%');
+    const h=s.querySelector('.step-hint');if(h)h.classList.toggle('done',step>=n);
+  }
+  function chrome(i){
+    stage.dataset.theme=[...slides[i].classList].find(c=>c.startsWith('t-'))||'t-brand';
+    $count.innerHTML='<b>'+pad(i+1)+'</b> / '+pad(N);
+    try{if(location.hash!=='#'+(i+1))history.replaceState(null,'','#'+(i+1))}catch(e){} // preview windows don't allow address changes
+  }
+  function settle(i,opts){
+    step=(opts.back||isStatic())?stepsOf(slides[i]):0;
+    paintSteps();
+    if(stage.classList.contains('debug'))check();
+  }
+  function restart(s){s.classList.remove('active');void s.offsetWidth;s.classList.add('active');countUp(s)}
+
+  function go(i,opts={}){
+    i=Math.max(0,Math.min(N-1,i));
+    if(busy)return;
+    const prev=cur;
+    if(prev!==i&&!opts.force&&!isStatic()){
+      const pairs=morphPairs(slides[prev],slides[i]);
+      if(pairs.length){morphGo(prev,i,pairs,opts);return}
+    }
+    cur=i;
+    slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.toggle('past',k<i)});
+    if(prev!==i||opts.force)restart(slides[i]);
+    chrome(i);settle(i,opts);
+  }
+
+  /* ---- morph between slides ----
+     Elements with the same data-morph="name" on two consecutive slides
+     flow into each other. data-morph-mode="box": a colored shape
+     (circle → full screen, card → panel); otherwise the element scales and moves. */
+  function morphPairs(A,B){
+    const out=[];
+    A.querySelectorAll('[data-morph]').forEach(a=>{
+      const b=B.querySelector('[data-morph="'+a.dataset.morph+'"]');if(b)out.push([a,b]);
+    });return out;
+  }
+  const VARS=['--fg','--muted','--hot','--hl','--hl-fg','--line','--card','--card-line'];
+  const MOTION=['fx','fx-l','fx-s','pop','rise','svg-pop','draw','stagger','step','hl','bob','spin'];
+  function look(el){
+    const cs=getComputedStyle(el),svg=el instanceof SVGElement;
+    let color=svg?cs.fill:cs.backgroundColor;
+    if(!color||color==='none'||color==='rgba(0, 0, 0, 0)')color=svg?cs.stroke:cs.color;
+    const radius=svg?(el.tagName==='circle'||el.tagName==='ellipse'?'50%':(+el.getAttribute('rx')||0)+'px'):cs.borderRadius;
+    return {color,radius};
+  }
+  function morphGo(p,i,pairs,opts){
+    try{morphRun(p,i,pairs,opts)}catch(e){console.warn('morph',e);busy=false;stage.classList.remove('morphing','snap');
+      document.querySelectorAll('.morph-layer').forEach(l=>l.remove());pairs.forEach(([a,b])=>{a.style.visibility='';b.style.visibility=''});
+      slides.forEach(s=>s.classList.remove('leaving','entering'));cur=p;go(i,{...opts,force:true})}
+  }
+  function morphRun(p,i,pairs,opts){
+    busy=true;cur=i;
+    const A=slides[p],B=slides[i];
+    step=opts.back?stepsOf(B):0;paintSteps();
+    const sr=stage.getBoundingClientRect(),sc=sr.width/1920;
+    const rel=el=>{const r=el.getBoundingClientRect();return{x:(r.left-sr.left)/sc,y:(r.top-sr.top)/sc,w:r.width/sc,h:r.height/sc}};
+    const items=pairs.map(([a,b])=>({a,b,ra:rel(a),la:look(a),
+      box:a.dataset.morphMode==='box'||b.dataset.morphMode==='box'||a instanceof SVGElement||b instanceof SVGElement}));
+    stage.classList.add('morphing');
+    slides.forEach((s,k)=>{if(s!==A&&s!==B){s.classList.remove('active');s.classList.toggle('past',k<i)}});
+    A.classList.add('leaving');B.classList.remove('past');B.classList.add('entering');
+    void B.offsetWidth;
+    items.forEach(o=>{o.rb=rel(o.b);o.lb=look(o.b)});
+    const anyBox=items.some(o=>o.box);
+    const D=1000,XD=anyBox?640:120,XF=420,E='cubic-bezier(.76,0,.24,1)';
+    const layer=document.createElement('div');layer.className='morph-layer';
+    stage.insertBefore(layer,stage.querySelector('.chrome'));
+    const fades=[
+      A.animate([{opacity:1},{opacity:0}],anyBox?{duration:380,delay:0,fill:'both',easing:'ease'}:{duration:XF,delay:XD,fill:'both',easing:'ease'}),
+      B.animate([{opacity:0},{opacity:1}],{duration:XF,delay:XD,fill:'both',easing:'ease'})];
+    items.forEach(o=>{
+      o.a.style.visibility='hidden';o.b.style.visibility='hidden';
+      if(o.box){
+        const d=document.createElement('div');layer.appendChild(d);
+        const f=(r,l)=>({left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px',borderRadius:l.radius,background:l.color});
+        d.animate([f(o.ra,o.la),f(o.rb,o.lb)],{duration:D,easing:E,fill:'forwards'});
+      }else{
+        const clone=(el,r)=>{
+          const c=el.cloneNode(true),cs=getComputedStyle(el),host=el.closest('.slide');
+          c.removeAttribute('data-morph');
+          [c,...c.querySelectorAll('*')].forEach(n=>{MOTION.forEach(m=>n.classList&&n.classList.remove(m));n.style&&(n.style.visibility='')});
+          VARS.forEach(v=>c.style.setProperty(v,getComputedStyle(host).getPropertyValue(v)));
+          Object.assign(c.style,{left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px',color:cs.color,font:cs.font,
+            letterSpacing:cs.letterSpacing,lineHeight:cs.lineHeight,textTransform:cs.textTransform,transformOrigin:'0 0',
+            transform:'none',opacity:1,visibility:'visible',whiteSpace:'nowrap',display:cs.display==='inline'?'inline-block':cs.display});
+          layer.appendChild(c);return c};
+        // one copy: the source moves to the target's place and size and takes its color
+        const k=o.rb.w/o.ra.w,dx=(o.rb.x+o.rb.w/2)-(o.ra.x+o.ra.w/2*1),dy=(o.rb.y+o.rb.h/2)-(o.ra.y+o.ra.h/2);
+        const c=clone(o.a,o.ra);c.style.transformOrigin='50% 50%';
+        c.animate([{transform:'none',color:getComputedStyle(o.a).color},
+                   {transform:'translate('+dx+'px,'+dy+'px) scale('+k+')',color:getComputedStyle(o.b).color}],{duration:D,easing:E,fill:'forwards'});
+      }
+    });
+    chrome(i);
+    const activate=()=>{if(!B.classList.contains('active'))restart(B)};
+    anyBox?setTimeout(activate,XD):activate();
+    setTimeout(()=>{try{
+      fades.forEach(a=>a.cancel());layer.remove();
+      items.forEach(o=>{o.a.style.visibility='';o.b.style.visibility=''});
+      stage.classList.add('snap');
+      A.classList.remove('active','leaving');A.classList.toggle('past',p<i);
+      B.classList.remove('entering','past');activate();
+      stage.classList.remove('morphing');void stage.offsetWidth;stage.classList.remove('snap');
+      if(stage.classList.contains('debug'))check();
+    }finally{busy=false}},Math.max(D,XD+XF)+40);
+  }
+  function next(){if(busy)return;const s=slides[cur];if(step<stepsOf(s)){step++;paintSteps()}else go(cur+1)}
+  function prev(){if(busy)return;if(step>0){step--;paintSteps()}else go(cur-1,{back:true})}
+
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();next()}
+    else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+    else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1);
+    else if(e.key==='f'||e.key==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()?.catch?.(()=>{})}catch(e){}}
+    else if(e.key==='d'||e.key==='D'){stage.classList.toggle('debug');check()}
+  });
+  // progress bar: jump to the clicked point, show the slide number on hover
+  const $prog=stage.querySelector('.chrome .progress');
+  const progAt=e=>{const r=$prog.getBoundingClientRect();return Math.min(N-1,Math.max(0,Math.floor((e.clientX-r.left)/r.width*N)))};
+  $prog.addEventListener('click',e=>{e.stopPropagation();const i=progAt(e);if(i!==cur)go(i,{force:true})});
+  $prog.addEventListener('mousemove',e=>{const i=progAt(e);$prog.title=(i+1)+' / '+N+(slides[i].dataset.label?' · '+slides[i].dataset.label:'')});
+  addEventListener('click',e=>{if(e.target.closest('a,button,[data-noclick],.progress'))return;(e.clientX<innerWidth/4)?prev():next()});
+  let wl=0;addEventListener('wheel',e=>{const t=Date.now();if(t-wl<900||Math.abs(e.deltaY)<12)return;wl=t;e.deltaY>0?next():prev()},{passive:true});
+  let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+  addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)dx<0?next():prev();tx=null});
+
+  // quality check: word count + overflow
+  function stats(i){
+    const s=slides[i];
+    const clone=s.cloneNode(true);clone.querySelectorAll('.kicker,[aria-hidden="true"],.step-hint,.no-count').forEach(n=>n.remove());
+    const words=(clone.textContent.match(/[^\s→✓✕“”·\-–—|/]+/g)||[]).length;
+    const t=s.querySelector('.title,.title-xl,.title-l,.quote');
+    const titleWords=t?(t.textContent.trim().split(/\s+/).length):0;
+    const sr=stage.getBoundingClientRect(),sc=sr.width/1920,over=[];
+    s.querySelectorAll('*').forEach(el=>{
+      if(el.closest('.art,.photo-bg,[aria-hidden="true"],.callout'))return;
+      const r=el.getBoundingClientRect();if(!r.width||!r.height)return;
+      const x0=(r.left-sr.left)/sc,x1=(r.right-sr.left)/sc,y0=(r.top-sr.top)/sc,y1=(r.bottom-sr.top)/sc;
+      const out=x0<40||x1>1880||y0<40||y1>1000;
+      const clip=(el.scrollWidth>el.clientWidth+2&&getComputedStyle(el).overflow!=='visible'&&!el.matches('.mask,.slide,.screen,.browser,.bar-track,.ui-bar,.ui-grid'));
+      if(out||clip)over.push(el);
+    });
+    return {i:i+1,label:s.dataset.label||'',words,titleWords,overflow:over.length,overEls:over};
+  }
+  function check(){
+    stage.querySelectorAll('.overflow-flag').forEach(e=>e.classList.remove('overflow-flag'));
+    if(!stage.classList.contains('debug'))return;
+    const st=stats(cur);st.overEls.forEach(e=>e.classList.add('overflow-flag'));
+    const bad=st.words>40||st.titleWords>15||st.overflow>0;
+    $badge.className='debug-badge'+(bad?' bad':'');
+    $badge.textContent=st.words+' words · title '+st.titleWords+(st.overflow?' · '+st.overflow+' overflow':'');
+  }
+  window.deck={go:(i,o)=>go(i,o),next,prev,count:N,
+    current:()=>{const s=stats(cur);s.overText=s.overEls.slice(0,4).map(e=>(e.className||e.tagName)+': '+(e.textContent||'').trim().slice(0,40));delete s.overEls;return s}};
+
+  let h=NaN;try{h=parseInt(location.hash.slice(1),10)}catch(e){}
+  go(isNaN(h)?0:h-1,{force:true});
+})();
+</script>
+</body>
+</html>
