@@ -169,7 +169,7 @@ Don't repeat a pattern back to back. Build rhythm with the themes, never more th
 ### 4. Write the deck
 
 1. Copy `assets/deck-template.html` to the working folder. Use an ASCII file name.
-2. Set `lang`, `<title>` and the footer in `<main id="stage" data-foot="…" data-progress="both">` (e.g. `Company · Deck name`). Don't carry the template's "by elifka" signature into the user's deck. Apply the chosen palette with `palette.py` now. The template shows burgundy as an example but is marked "palette not chosen": run `--theme burgundy` even if the user picked burgundy, or `check_deck.py` will fail.
+2. Set `lang`, `<title>` and the footer in `<main id="stage" data-foot="…" data-progress="both">` (e.g. `Company · Deck name`). Never add a signature or credit for this skill to a deck. Apply the chosen palette with `palette.py` now. The template shows burgundy as an example but is marked "palette not chosen": run `--theme burgundy` even if the user picked burgundy, or `check_deck.py` will fail.
 3. Delete the demo slides (the first to the last `<section>` in `<main>`). **Keep the stage frame (`<div class="chrome">`, `.debug-badge`)**; the engine needs it. Copy the patterns you need and change their content. **Don't touch the engine's CSS or JS.** Put new classes at the end of the pattern CSS, using role variables only.
 4. Give every slide a `kicker` with a section number and a short name (`02 — Data`).
 5. Long explanations and sources go into the slide as `<!-- Speaker note: … -->`.
